@@ -1,0 +1,7 @@
+feedparser
+requests
+fastapi
+uvicorn
+python-dotenv
+pytest
+certifi

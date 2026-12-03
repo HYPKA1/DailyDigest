@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "name": "BBC News",
+      "category": "world",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "enabled": true
+    },
+    {
+      "name": "TechCrunch",
+      "category": "technology",
+      "url": "https://techcrunch.com/feed/",
+      "enabled": true
+    },
+    {
+      "name": "Hacker News",
+      "category": "programming",
+      "url": "https://news.ycombinator.com/rss",
+      "enabled": true
+    }
+  ]
+}
