@@ -7,15 +7,57 @@
       "enabled": true
     },
     {
+      "name": "The Guardian",
+      "category": "world",
+      "url": "https://www.theguardian.com/world/rss",
+      "enabled": true
+    },
+    {
       "name": "TechCrunch",
       "category": "technology",
       "url": "https://techcrunch.com/feed/",
       "enabled": true
     },
     {
+      "name": "Ars Technica",
+      "category": "technology",
+      "url": "https://feeds.arstechnica.com/arstechnica/index",
+      "enabled": true
+    },
+    {
+      "name": "MIT Technology Review",
+      "category": "ai",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "enabled": true
+    },
+    {
+      "name": "Python Insider",
+      "category": "python",
+      "url": "https://blog.python.org/feeds/posts/default",
+      "enabled": true
+    },
+    {
       "name": "Hacker News",
       "category": "programming",
       "url": "https://news.ycombinator.com/rss",
+      "enabled": true
+    },
+    {
+      "name": "DEV Community",
+      "category": "programming",
+      "url": "https://dev.to/feed",
+      "enabled": true
+    },
+    {
+      "name": "The Hacker News",
+      "category": "security",
+      "url": "https://feeds.feedburner.com/TheHackersNews",
+      "enabled": true
+    },
+    {
+      "name": "ScienceDaily",
+      "category": "science",
+      "url": "https://www.sciencedaily.com/rss/all.xml",
       "enabled": true
     }
   ]

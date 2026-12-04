@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import json
 import logging
 from pathlib import Path
@@ -64,13 +66,41 @@ def fetch_news(source, limit=5):
 
     return articles
 
+def publication_timestamp(article: dict) -> float:
+    """Convert publication date to a sortable timestamp."""
 
-def collect_news():
-    """Collect news from all enabled sources."""
+    published = article.get("published")
+
+    if not published:
+        return 0.0
+
+    try:
+        date = parsedate_to_datetime(published)
+
+    except (TypeError, ValueError):
+        try:
+            date = datetime.fromisoformat(
+                published.replace("Z", "+00:00")
+            )
+        except ValueError:
+            return 0.0
+
+    if date.tzinfo is None:
+        date = date.replace(tzinfo=timezone.utc)
+
+    return date.timestamp()
+
+
+def collect_news() -> list[dict]:
+    """Collect and sort news from all enabled sources."""
 
     articles = []
 
     for source in load_sources():
         articles.extend(fetch_news(source))
 
-    return articles
+    return sorted(
+        articles,
+        key=publication_timestamp,
+        reverse=True
+    )
