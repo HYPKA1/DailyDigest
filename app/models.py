@@ -8,3 +8,7 @@ class Article(BaseModel):
     published: str | None = None
     source: str
     category: str
+
+class DeliveryRequest(BaseModel):
+    chat_id: str
+    urls: list[str]

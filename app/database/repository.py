@@ -69,3 +69,43 @@ def get_articles() -> list[dict]:
 
     finally:
         connection.close()
+
+def is_delivered(url: str, chat_id: str) -> bool:
+    """Check whether an article has already been delivered."""
+
+    connection = get_connection()
+
+    try:
+        row = connection.execute("""
+            SELECT 1
+            FROM deliveries
+            WHERE article_url = ? AND chat_id = ?
+        """, (url, chat_id)).fetchone()
+
+        return row is not None
+
+    finally:
+        connection.close()
+
+
+def mark_delivered(urls: list[str], chat_id: str) -> None:
+    """Record successfully delivered articles."""
+
+    connection = get_connection()
+
+    try:
+        connection.executemany("""
+            INSERT OR IGNORE INTO deliveries (
+                article_url,
+                chat_id
+            )
+            VALUES (?, ?)
+        """, [
+            (url, chat_id)
+            for url in urls
+        ])
+
+        connection.commit()
+
+    finally:
+        connection.close()

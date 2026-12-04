@@ -3,7 +3,11 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.database.db import init_db
-from app.models import Article
+from app.database.repository import (
+    is_delivered,
+    mark_delivered
+)
+from app.models import Article, DeliveryRequest
 from app.services.digest import prepare_news
 
 
@@ -16,7 +20,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="DailyDigest API",
     description="News aggregation and automation service",
-    version="0.3.0",
+    version="0.4.0",
     lifespan=lifespan
 )
 
@@ -25,7 +29,7 @@ app = FastAPI(
 def root():
     return {
         "name": "DailyDigest",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "status": "running"
     }
 
@@ -38,9 +42,35 @@ def health():
 @app.get("/news", response_model=list[Article])
 def get_news(
     category: str | None = None,
-    language: str = "en"
+    language: str = "en",
+    chat_id: str | None = None
 ):
-    return prepare_news(
+    articles = prepare_news(
         category=category,
         language=language
     )
+
+    if chat_id:
+        articles = [
+            article
+            for article in articles
+            if not is_delivered(
+                article["url"],
+                chat_id
+            )
+        ]
+
+    return articles
+
+
+@app.post("/deliveries")
+def create_delivery(delivery: DeliveryRequest):
+    mark_delivered(
+        urls=delivery.urls,
+        chat_id=delivery.chat_id
+    )
+
+    return {
+        "status": "ok",
+        "processed": len(delivery.urls)
+    }
