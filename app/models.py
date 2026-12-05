@@ -12,3 +12,12 @@ class Article(BaseModel):
 class DeliveryRequest(BaseModel):
     chat_id: str
     urls: list[str]
+
+class UserSettings(BaseModel):
+    chat_id: str
+    language: str
+    categories: list[str]
+    news_limit: int
+    subscribed: bool
+    delivery_time: str
+    timezone: str

@@ -42,6 +42,17 @@ def init_db() -> None:
                 sent_at TEXT DEFAULT CURRENT_TIMESTAMP,
                 UNIQUE(article_url, chat_id)
             );
+            CREATE TABLE IF NOT EXISTS users (
+                chat_id TEXT PRIMARY KEY,
+                language TEXT NOT NULL DEFAULT 'ru',
+                categories TEXT NOT NULL DEFAULT '["world", "technology", "ai", "python", "programming", "security", "science"]',
+                news_limit INTEGER NOT NULL DEFAULT 5,
+                subscribed INTEGER NOT NULL DEFAULT 1,
+                delivery_time TEXT NOT NULL DEFAULT '08:00',
+                timezone TEXT NOT NULL DEFAULT 'Asia/Ho_Chi_Minh',
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+            );
         """)
 
         connection.commit()

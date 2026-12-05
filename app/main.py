@@ -9,6 +9,8 @@ from app.database.repository import (
 )
 from app.models import Article, DeliveryRequest
 from app.services.digest import prepare_news
+from app.database.users import get_or_create_user
+from app.models import UserSettings
 
 
 @asynccontextmanager
@@ -74,3 +76,7 @@ def create_delivery(delivery: DeliveryRequest):
         "status": "ok",
         "processed": len(delivery.urls)
     }
+
+@app.get("/users/{chat_id}", response_model=UserSettings)
+def get_user(chat_id: str):
+    return get_or_create_user(chat_id)
