@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
+from concurrent.futures import ThreadPoolExecutor
 import json
 import logging
 from pathlib import Path
@@ -92,12 +93,20 @@ def publication_timestamp(article: dict) -> float:
 
 
 def collect_news() -> list[dict]:
-    """Collect and sort news from all enabled sources."""
+    """Collect news from multiple sources concurrently."""
+
+    sources = load_sources()
+
+    if not sources:
+        return []
 
     articles = []
 
-    for source in load_sources():
-        articles.extend(fetch_news(source))
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        results = executor.map(fetch_news, sources)
+
+        for source_articles in results:
+            articles.extend(source_articles)
 
     return sorted(
         articles,

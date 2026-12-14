@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi import Query
 
 from app.database.db import init_db
 from app.database.repository import (
@@ -45,24 +46,15 @@ def health():
 def get_news(
     category: str | None = None,
     language: str = "en",
-    chat_id: str | None = None
+    chat_id: str | None = None,
+    limit: int = Query(default=5, ge=1, le=20)
 ):
-    articles = prepare_news(
+    return prepare_news(
         category=category,
-        language=language
+        language=language,
+        limit=limit,
+        chat_id=chat_id
     )
-
-    if chat_id:
-        articles = [
-            article
-            for article in articles
-            if not is_delivered(
-                article["url"],
-                chat_id
-            )
-        ]
-
-    return articles
 
 
 @app.post("/deliveries")
